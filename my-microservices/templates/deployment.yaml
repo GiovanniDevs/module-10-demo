@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: {{ .Values.appName }}
 spec:
-replicas: {{ .Values.appReplicas }}
+  replicas: {{ .Values.appReplicas }}
   selector:
     matchLabels:
       app: {{ .Values.appName }}
@@ -14,11 +14,11 @@ replicas: {{ .Values.appReplicas }}
     spec:
       containers:
       - name: {{ .Values.appName }}
-        image: "{{ .Value.appImage }}:{{ .Values.appVersion }}"
+        image: "{{ .Values.appImage }}:{{ .Values.appVersion }}"
         ports:
         - containerPort: {{ .Values.containerPort }}
         env:
-        {{-range .Values.containerEnvVars}}
+        {{- range .Values.containerEnvVars}}
         - name: {{ .name }}
           value: {{ .value | quote }}
-        {{-end}}
+        {{- end}}
