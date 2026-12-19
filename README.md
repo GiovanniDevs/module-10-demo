@@ -40,7 +40,7 @@ kubectl get pods
 Access the frontend (it's a `LoadBalancer` service). On Minikube:
 
 ```bash
-minikube service frontendservice
+minikube service frontend
 ```
 
 Tear everything down:
